@@ -1,0 +1,15 @@
+# Render.com free web service (Blueprint). Free tier has no persistent disk:
+# the SQLite DB resets on redeploy/restart and demo data is re-seeded automatically.
+services:
+  - type: web
+    name: nexus-hrm
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_MODE
+        value: "1"
+      - key: DB_PATH
+        value: /tmp/nexus.db
